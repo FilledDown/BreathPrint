@@ -12,7 +12,7 @@ The data is the ICBHI Respiratory Sound Database from Kaggle: 920 recordings fro
 
 ## Results, and why they're lower than the first number
 
-The dataset is really lopsided (35 healthy patients, 91 unhealthy), and the same patient shows up in lots of clips. If clips from one patient land in both training and testing, the model just learns to recognize that patient and the score looks amazing. So every split here is by patient, and nobody in the test set was ever seen in training.
+The dataset is really lopsided (only 35 of the 920 recordings are healthy), and the same patient shows up in lots of clips. If clips from one patient land in both training and testing, the model just learns to recognize that patient and the score looks amazing. So every split here is by patient, and nobody in the test set was ever seen in training.
 
 | Test | Balanced accuracy | ROC AUC |
 |---|---|---|
@@ -20,7 +20,7 @@ The dataset is really lopsided (35 healthy patients, 91 unhealthy), and the same
 | 4-fold cross-validation, all 126 patients | 78.0% (95% CI 68.3 to 87.0) | 0.914 |
 | Only one stethoscope model (Meditron), 64 patients | 74.4% (95% CI 64.9 to 83.0) | 0.833 |
 
-The first row looks great, but that test set only had 3 healthy clips, so I don't trust it much. Cross-validation over everyone is the honest number. The last row is there because the healthy and unhealthy recordings came from different stethoscopes in different proportions, so the model could partly be learning the device instead of the lungs. With only one device, it still gets 74%, so it is picking up something real, just less than the headline.
+The first row looks great, but that test set only had 3 healthy clips, so I don't trust it much. Cross-validation over everyone is the honest number. The last row is there because every healthy recording came from one stethoscope model while the unhealthy ones came from several, so the model could partly be learning the device instead of the lungs. With only one device, it still gets 74%, so it is picking up something real, just less than the headline.
 
 Plain accuracy is useless here: always guessing "unhealthy" scores 98% on the held-out set.
 
